@@ -1,0 +1,5 @@
+$ python -m pytest tests/test_rules.py tests/test_service.py tests/test_waitlist.py -q   (Week 5 + Week 6 tests, NOT edited)
+60 passed in 0.64s
+
+$ git diff --stat week6-final..HEAD -- tests/test_rules.py tests/test_service.py tests/test_waitlist.py
+(empty = no change)

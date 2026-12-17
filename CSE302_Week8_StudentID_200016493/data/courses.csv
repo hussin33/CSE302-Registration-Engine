@@ -1,0 +1,21 @@
+course_code,title,credit_hours,plan_semester,prerequisites,source
+COMP 101,Introduction to Computers,3,2,,"CSE study plan pp. 4-12; prerequisite of CSE 308 (course brief, Week 2)"
+CSE 308,Programming and Algorithms,3,4,COMP 101,"CSE study plan pp. 4-12; course brief Week 4, step 5"
+CSE 302,Software Engineering,3,6,CSE 308,"CSE study plan pp. 4-12; course brief Week 4, step 5"
+CSE 401,Operating Systems I,3,7,,CSE study plan pp. 4-12; chain in course brief (Week 2)
+CSE 405,Operating Systems II,3,8,CSE 401,CSE study plan pp. 4-12; chain in course brief (Week 2)
+CSE 503,Artificial Intelligence,3,9,CSE 405,CSE study plan pp. 4-12; chain in course brief (Week 2)
+CSE 590,Expert Systems,3,9,CSE 503,CSE study plan pp. 4-12; chain in course brief (Week 2)
+MATH 101,Calculus I,3,1,,"CSE study plan pp. 4-12; Semester 1 table, p. 8"
+ECE 203,Logic Design,3,3,MATH 101,"CSE study plan pp. 4-12; Semester 3 table, p. 9"
+CSE 307,Microprocessors,3,4,ECE 203,"CSE study plan pp. 4-12; Semester 4 table, p. 9"
+CSE 491,Computer Interfacing,3,5,CSE 307,"CSE study plan pp. 4-12; Semester 5 table, p. 10"
+CSE 506,Data Structures,3,5,CSE 308,"CSE study plan pp. 4-12; Semester 5 table, p. 10"
+CSE 301,Data Base Systems,3,6,CSE 308,"CSE study plan pp. 4-12; Semester 6 table, p. 10"
+CSE 303,Assembly Language,3,7,CSE 307,"CSE study plan pp. 4-12; Semester 7 table, p. 11"
+CSE 404,Real Time Computer Systems,3,8,CSE 307,"CSE study plan pp. 4-12; Semester 8 table, p. 11"
+CSE 599A,Senior CSE Project I,3,9,,"CSE study plan pp. 4-12; Semester 9 table, p. 12; prerequisite printed as 134 Cr Hr (credit hours, not a course)"
+CSE 402,Computer Organization,3,10,CSE 307,"CSE study plan pp. 4-12; Semester 10 table, p. 12"
+CSE 586,Computer Systems Programming,3,10,CSE 404,"CSE study plan pp. 4-12; Semester 10 table, p. 12"
+CSE 595,Object-Oriented Programming,3,10,CSE 506,"CSE study plan pp. 4-12; Semester 10 table, p. 12"
+CSE 599B,Senior CSE Project II,3,10,,"CSE study plan pp. 4-12; Semester 10 table, p. 12; prerequisite printed as 134 Cr Hr (credit hours, not a course)"

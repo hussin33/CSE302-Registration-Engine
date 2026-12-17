@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/w6/CSE302_Week6_StudentID
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 38 items
+
+tests/test_rules.py::test_passing_grades PASSED                          [  2%]
+tests/test_rules.py::test_w_and_i_are_not_completed PASSED               [  5%]
+tests/test_rules.py::test_prerequisite_passed PASSED                     [  7%]
+tests/test_rules.py::test_prerequisite_missing PASSED                    [ 10%]
+tests/test_rules.py::test_failed_prerequisite_is_missing PASSED          [ 13%]
+tests/test_rules.py::test_window_open_and_close_are_inclusive PASSED     [ 15%]
+tests/test_rules.py::test_window_one_minute_outside PASSED               [ 18%]
+tests/test_rules.py::test_credit_equal_to_limit_is_ok PASSED             [ 21%]
+tests/test_rules.py::test_credit_over_limit PASSED                       [ 23%]
+tests/test_rules.py::test_partial_overlap_is_conflict PASSED             [ 26%]
+tests/test_rules.py::test_one_minute_overlap_is_conflict PASSED          [ 28%]
+tests/test_rules.py::test_adjacent_slots_do_not_conflict PASSED          [ 31%]
+tests/test_rules.py::test_different_days_do_not_conflict PASSED          [ 34%]
+tests/test_rules.py::test_last_seat_is_free PASSED                       [ 36%]
+tests/test_rules.py::test_full_section PASSED                            [ 39%]
+tests/test_rules.py::test_valid_request_is_accepted PASSED               [ 42%]
+tests/test_rules.py::test_all_reasons_are_returned PASSED                [ 44%]
+tests/test_rules.py::test_already_passed PASSED                          [ 47%]
+tests/test_rules.py::test_drop_not_enrolled PASSED                       [ 50%]
+tests/test_service.py::test_seed_loads_without_errors PASSED             [ 52%]
+tests/test_service.py::test_missing_prerequisite_rejected PASSED         [ 55%]
+tests/test_service.py::test_prerequisite_passed_accepted PASSED          [ 57%]
+tests/test_service.py::test_failed_prerequisite_rejected PASSED          [ 60%]
+tests/test_service.py::test_credit_limit_boundary PASSED                 [ 63%]
+tests/test_service.py::test_time_conflict_rejected PASSED                [ 65%]
+tests/test_service.py::test_adjacent_time_accepted PASSED                [ 68%]
+tests/test_service.py::test_last_seat_then_full PASSED                   [ 71%]
+tests/test_service.py::test_drop_frees_the_seat PASSED                   [ 73%]
+tests/test_service.py::test_rejected_request_changes_nothing PASSED      [ 76%]
+tests/test_service.py::test_rejected_full_request_keeps_seats PASSED     [ 78%]
+tests/test_service.py::test_window_close_inclusive PASSED                [ 81%]
+tests/test_service.py::test_window_after_close PASSED                    [ 84%]
+tests/test_service.py::test_duplicate_registration PASSED                [ 86%]
+tests/test_service.py::test_same_course_other_section PASSED             [ 89%]
+tests/test_service.py::test_drop_not_enrolled PASSED                     [ 92%]
+tests/test_service.py::test_drop_outside_window PASSED                   [ 94%]
+tests/test_service.py::test_withdrawn_course_can_be_repeated PASSED      [ 97%]
+tests/test_service.py::test_view_enrollment PASSED                       [100%]
+
+============================== 38 passed in 0.20s ==============================

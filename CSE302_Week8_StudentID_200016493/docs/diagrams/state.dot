@@ -1,0 +1,16 @@
+digraph S {
+  graph [rankdir=LR, fontname="Carlito", bgcolor="white", nodesep=0.5];
+  node [fontname="Carlito", fontsize=14, shape=box, style="rounded,filled", fillcolor="#dbe5f1", color="#1f3864"];
+  edge [fontname="Carlito", fontsize=12, color="#444444"];
+  start [shape=circle, label="", width=0.25, fillcolor="black"];
+  W [label="WAITING", fillcolor="#fde9d9", color="#e36c09"];
+  P [label="PROMOTED\n(now ENROLLED)", fillcolor="#d7e4bd", color="#4f6228"];
+  L [label="LEFT"];
+  K [label="SKIPPED\n(reasons saved)"];
+  end [shape=doublecircle, label="", width=0.2, fillcolor="black"];
+  start -> W [label="join: only reason\nis SECTION_FULL"];
+  W -> P [label="seat free AND\nall 6 rules pass"];
+  W -> K [label="seat free BUT a\nrule fails now"];
+  W -> L [label="student leaves"];
+  P -> end; L -> end; K -> end;
+}

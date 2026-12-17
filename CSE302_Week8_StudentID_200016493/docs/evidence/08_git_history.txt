@@ -1,0 +1,20 @@
+$ git log --oneline --graph
+* 3cf34e8 Week 6: before/after demo evidence and test runs
+* cb5d791 CR-01: clearer CLI message when a drop promotes a waiting student
+* d0cb0c1 CR-01: 22 new waitlist tests (positive, negative, atomicity, migration)
+* e2fa7a0 CR-01: join/leave/view waitlist, FIFO promotion inside drop and set-capacity transactions
+* 7577746 CR-01: schema v2 (waitlist_entry table, migrate()) and pure waitlist rules; feature flag waitlist_enabled (SIM-09)
+* 613ac80 Week 5 baseline: Sprint 2 rules engine (6 checks, atomic register/drop, 38 tests)
+
+$ git diff --stat week5-baseline..HEAD -- regsys tests data
+ data/settings.json     |   2 +
+ regsys/cli.py          |  45 ++++++++++-
+ regsys/db.py           |  48 ++++++++++++
+ regsys/rules.py        |  32 ++++++++
+ regsys/seed.py         |   4 +
+ regsys/service.py      | 123 +++++++++++++++++++++++++++++-
+ tests/test_waitlist.py | 203 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 451 insertions(+), 6 deletions(-)
+
+$ git diff week5-baseline..HEAD -- tests/test_rules.py tests/test_service.py   (Week 5 tests were NOT edited)
+changed lines: 0

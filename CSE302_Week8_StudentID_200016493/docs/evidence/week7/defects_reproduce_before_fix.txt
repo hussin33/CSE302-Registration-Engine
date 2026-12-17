@@ -1,0 +1,33 @@
+$ python -m regsys.cli courses
+    sys.exit(main())
+    db.migrate(con)                       # a Week 5 database is upgraded to schema v2 automatically
+    con.execute("ALTER TABLE policy ADD COLUMN waitlist_enabled INTEGER NOT NULL DEFAULT 0")
+sqlite3.OperationalError: no such table: policy
+(exit code 1)
+
+$ python -m regsys.cli init
+Database built: 7 courses, 6 fictional students, 6 sections
+Load errors: 0
+(exit code 0)
+
+$ python -m regsys.cli add-section BAD-1 "CSE 302" --capacity 30 --day Sun --start 10:00 --end 09:00
+Section BAD-1 created for CSE 302 (capacity 30)
+(exit code 0)
+
+$ python -m regsys.cli add-section BAD-2 "CSE 302" --capacity -5 --day Sun --start 09:00 --end 10:00
+    service.add_section(con, a.section, a.course, a.capacity, _slots(a.day, a.start, a.end))
+    db.add_section(con, section_id, course_code, policy["term_id"], capacity, slots)
+    con.execute("INSERT INTO section VALUES (?,?,?,?)", (section_id, course_code, term_id, capacity))
+sqlite3.IntegrityError: CHECK constraint failed: capacity >= 0
+(exit code 1)
+
+$ python -m regsys.cli register S-002 CSE302-1 --at 2027-02-05T25:99
+register S-002 -> CSE302-1
+Result : ACCEPTED
+Seats in CSE302-1: 0 -> 1
+Enrollments in database: 0 -> 1 (changed)
+(exit code 0)
+
+$ python -m regsys.cli history S-999
+(exit code 0)
+

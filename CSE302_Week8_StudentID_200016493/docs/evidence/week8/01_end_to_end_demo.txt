@@ -1,0 +1,144 @@
+$ python tools/demo_scenario.py --no-pause
+======================================================================
+0. Start from a clean database
+======================================================================
+$ python -m regsys.cli init
+Database built: 20 courses, 8 fictional students, 22 sections
+Load errors: 0
+
+Expected: Seed data rebuilt: 20 courses, 8 fictional students, 22 sections.
+
+======================================================================
+1. Browse the catalog
+======================================================================
+$ python -m regsys.cli courses
+COMP 101  Introduction to Computers
+CSE 301   Data Base Systems
+CSE 302   Software Engineering
+CSE 303   Assembly Language
+CSE 307   Microprocessors
+CSE 308   Programming and Algorithms
+CSE 401   Operating Systems I
+CSE 402   Computer Organization
+CSE 404   Real Time Computer Systems
+CSE 405   Operating Systems II
+CSE 491   Computer Interfacing
+CSE 503   Artificial Intelligence
+CSE 506   Data Structures
+CSE 586   Computer Systems Programming
+CSE 590   Expert Systems
+CSE 595   Object-Oriented Programming
+CSE 599A  Senior CSE Project I
+CSE 599B  Senior CSE Project II
+ECE 203   Logic Design
+MATH 101  Calculus I
+
+$ python -m regsys.cli course "CSE 302"
+CSE 302 - Software Engineering
+Prerequisites: CSE 308
+Source: CSE study plan pp. 4-12; course brief Week 4, step 5
+
+Expected: CSE 302 needs CSE 308 (source column = CSE study plan).
+
+======================================================================
+2. S-002 has completed CSE 308
+======================================================================
+$ python -m regsys.cli history S-002
+F25  COMP 101  B
+F26  CSE 308   C
+
+Expected: Grade C is a pass (passing grade D = simulation setting).
+
+======================================================================
+3. Accepted: S-002 registers CSE 302
+======================================================================
+$ python -m regsys.cli register S-002 CSE302-1
+register S-002 -> CSE302-1
+Result : ACCEPTED
+Seats in CSE302-1: 0 -> 1
+Enrollments in database: 0 -> 1 (changed)
+
+$ python -m regsys.cli enrollment S-002
+CSE302-1   CSE 302   3 cr
+Total credits: 3
+
+Expected: ACCEPTED, enrollment 0 -> 1, 3 credits.
+
+======================================================================
+4. Rejected: CSE 308 is missing
+======================================================================
+$ python -m regsys.cli history S-001
+F25  COMP 101  A
+
+$ python -m regsys.cli register S-001 CSE302-1
+register S-001 -> CSE302-1
+Result : REJECTED
+  MISSING_PREREQUISITE: CSE 308
+Seats in CSE302-1: 1 -> 1
+Enrollments in database: 1 -> 1 (NOT changed)
+
+Expected: MISSING_PREREQUISITE: CSE 308 and the database is NOT changed.
+
+======================================================================
+5. Rejected: section is full
+======================================================================
+$ python -m regsys.cli register S-021 CSE302-2
+register S-021 -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 0 -> 1
+Enrollments in database: 1 -> 2 (changed)
+
+$ python -m regsys.cli register S-005 CSE302-2
+register S-005 -> CSE302-2
+Result : REJECTED
+  SECTION_FULL: 1/1 seats taken
+Seats in CSE302-2: 1 -> 1
+Enrollments in database: 2 -> 2 (NOT changed)
+Tip: you can join the waitlist:  waitlist-join S-005 CSE302-2
+
+Expected: CSE302-2 has 1 seat. S-021 takes it, S-005 gets SECTION_FULL (seats 1 -> 1).
+
+======================================================================
+6. Rejected: time conflict (and adjacency is allowed)
+======================================================================
+$ python -m regsys.cli register S-002 CSE401-1
+register S-002 -> CSE401-1
+Result : REJECTED
+  TIME_CONFLICT: with CSE302-1
+Seats in CSE401-1: 0 -> 0
+Enrollments in database: 2 -> 2 (NOT changed)
+
+$ python -m regsys.cli register S-002 CSE401-2
+register S-002 -> CSE401-2
+Result : ACCEPTED
+Seats in CSE401-2: 0 -> 1
+Enrollments in database: 2 -> 3 (changed)
+
+Expected: CSE401-1 Tue 10:00 overlaps CSE302-1 Tue 09:00-10:30 -> TIME_CONFLICT. CSE401-2 starts 10:30 -> ACCEPTED.
+
+======================================================================
+7. Controlled change CR-01: waitlist
+======================================================================
+$ python -m regsys.cli waitlist-join S-005 CSE302-2
+waitlist-join S-005 -> CSE302-2
+Result : ACCEPTED
+Position in queue: 1
+Waitlist size for CSE302-2: 0 -> 1
+
+$ python -m regsys.cli waitlist CSE302-2
+Waitlist for CSE302-2: 1 waiting
+  1. S-005  (joined 2027-02-03T10:00)
+
+$ python -m regsys.cli drop S-021 CSE302-2
+drop S-021 -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 1 -> 1
+Enrollments in database: 3 -> 3 (changed: drop + 1 promoted from waitlist)
+Waitlist: S-005 PROMOTED
+
+$ python -m regsys.cli enrollment S-005
+CSE302-2   CSE 302   3 cr
+Total credits: 3
+
+Expected: S-005 waits in position 1. When S-021 drops, S-005 is re-checked and PROMOTED in the same transaction.
+

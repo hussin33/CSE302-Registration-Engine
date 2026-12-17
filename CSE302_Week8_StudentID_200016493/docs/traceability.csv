@@ -1,0 +1,19 @@
+Requirement,Meaning,Test cases,Result
+FR-01 – FR-04,"Catalog browse, history, request, drop (CLI workflows)","TC-20, TC-28; test_service: test_view_enrollment, test_drop_frees_the_seat","Covered (command line, no web screen)"
+FR-05,Prerequisites (incl. 3 mandated chains),"TC-10, TC-13 … TC-18, TC-29; test_service: test_missing_prerequisite_rejected, test_failed_prerequisite_rejected",Verified
+FR-06,Credit limit,"TC-01, TC-02, TC-11; test_service: test_credit_limit_boundary",Verified
+FR-07,Time conflict,"TC-05, TC-06, TC-30; test_service: test_time_conflict_rejected, test_adjacent_time_accepted",Verified
+FR-08,Section capacity,"TC-03, TC-04, TC-20, TC-26; test_service: test_last_seat_then_full",Verified
+FR-09,Registration window,"TC-07, TC-08, TC-22; test_service: test_window_close_inclusive, test_window_after_close",Verified
+FR-10,Already passed / registered,"TC-09, TC-20, TC-21; test_service: test_duplicate_registration",Verified
+FR-11,Decision with all reasons,"TC-11, TC-19, TC-28, TC-29, TC-33",Verified
+FR-12,Admin: sections and settings,"TC-12, TC-23, TC-25","Verified (after D-06, D-07)"
+FR-13 – FR-17,CR-01 waitlist,"TC-24, TC-25, TC-31; test_waitlist.py (22 tests)",Verified (regression)
+NFR-01,Clear short messages,"TC-29, TC-32, TC-33","Verified (after D-09, D-10)"
+NFR-02,Decision < 1 second,TC-27,Verified
+NFR-03,Same input → same result; failed request changes nothing,"TC-19, TC-21, TC-22, TC-13/15/17",Verified
+NFR-04,Configurability: settings live in data/settings.json,"TC-01, TC-02, TC-07, TC-08; test_week8_config.py (2 tests)",Verified
+NFR-05,Privacy: fictional student data only,tests/conftest.py builds every case from data/students.json (S-001 … S-022),Verified
+NFR-06,Maintainability: one function per rule,test_rules.py (19 unit tests on the check_* functions in regsys/rules.py),Verified
+NFR-W1 / W2,One transaction; feature flag,"TC-24, TC-25; test_waitlist: test_drop_and_promotion_are_one_transaction",Verified
+NFR-07,Runs in a web browser,none,NOT MET – CLI only (L-2)

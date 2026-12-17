@@ -1,0 +1,21 @@
+$ git log --oneline week6-final..HEAD
+9b71b7c Week 7: report, defect log, traceability table, README update
+12f57c8 Fix D-08, D-09: CLI says 'run init first' instead of a traceback; history checks the student ID
+4a08442 Fix D-07: --at must be a real date-time (YYYY-MM-DDTHH:MM); invalid value is rejected before any write
+becfdbd Fix D-05, D-06: validate_section() rejects bad meeting times and capacity; add_section rolls back on error
+8f27a95 Week 7: test matrix (33 cases, TC-01..TC-33) and runner; run 1 = 28 PASS / 5 FAIL
+1556179 Fix D-04: new seed students renamed to S-021/S-022 (IDs S-007..S-019 are used by test helpers)
+7a36470 Week 7: fictional histories for mandated chains (S-007, S-008) and sections CSE503-1, CSE590-1
+
+$ git diff --stat week6-final..HEAD -- regsys data tests tools
+ data/settings.json         |  12 +-
+ data/students.json         |  23 ++--
+ regsys/cli.py              |   6 +
+ regsys/db.py               |  12 ++
+ regsys/rules.py            |  28 ++++
+ regsys/service.py          |  33 ++++-
+ tests/conftest.py          |  23 ++++
+ tests/test_week7_matrix.py | 311 +++++++++++++++++++++++++++++++++++++++++++++
+ tools/matrix_cases.py      |  41 ++++++
+ tools/run_matrix.py        |  52 ++++++++
+ 10 files changed, 514 insertions(+), 27 deletions(-)

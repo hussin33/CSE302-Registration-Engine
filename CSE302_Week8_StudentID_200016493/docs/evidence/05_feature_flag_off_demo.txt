@@ -1,0 +1,42 @@
+# Feature flag OFF = exactly the Week 5 behaviour
+
+$ python -m regsys.cli init
+Database built: 7 courses, 6 fictional students, 6 sections
+Load errors: 0
+
+$ python -m regsys.cli set-policy --waitlist off
+max_credits = 18, waitlist = off
+
+$ python -m regsys.cli register S-002 CSE302-2
+register S-002 -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 0 -> 1
+Enrollments in database: 0 -> 1 (changed)
+
+$ python -m regsys.cli register S-005 CSE302-2
+register S-005 -> CSE302-2
+Result : REJECTED
+  SECTION_FULL: 1/1 seats taken
+Seats in CSE302-2: 1 -> 1
+Enrollments in database: 1 -> 1 (NOT changed)
+
+$ python -m regsys.cli waitlist-join S-005 CSE302-2
+waitlist-join S-005 -> CSE302-2
+Result : REJECTED
+  WAITLIST_DISABLED
+Waitlist size for CSE302-2: 0 -> 0
+
+$ python -m regsys.cli drop S-002 CSE302-2
+drop S-002 -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 1 -> 0
+Enrollments in database: 1 -> 0 (changed)
+
+$ python -m regsys.cli sections
+COMP101-1  COMP 101  seats 0/30  Sun 09:00-10:30
+CSE302-1   CSE 302   seats 0/30  Tue 09:00-10:30
+CSE302-2   CSE 302   seats 0/1  Wed 13:00-14:30
+CSE308-1   CSE 308   seats 0/30  Mon 11:00-12:30
+CSE401-1   CSE 401   seats 0/30  Tue 10:00-11:30
+CSE401-2   CSE 401   seats 0/30  Tue 10:30-12:00
+

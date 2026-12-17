@@ -1,0 +1,44 @@
+$ python -m pytest tests/test_week7_matrix.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: CSE302_Week8_StudentID_200016493
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.12.4
+collecting ... collected 33 items
+
+tests/test_week7_matrix.py::test_tc01_credit_exactly_at_limit PASSED     [  3%]
+tests/test_week7_matrix.py::test_tc02_credit_over_limit PASSED           [  6%]
+tests/test_week7_matrix.py::test_tc03_last_seat PASSED                   [  9%]
+tests/test_week7_matrix.py::test_tc04_section_full PASSED                [ 12%]
+tests/test_week7_matrix.py::test_tc05_partial_overlap PASSED             [ 15%]
+tests/test_week7_matrix.py::test_tc06_adjacent_meetings PASSED           [ 18%]
+tests/test_week7_matrix.py::test_tc07_window_close_boundary PASSED       [ 21%]
+tests/test_week7_matrix.py::test_tc08_window_not_open_yet PASSED         [ 24%]
+tests/test_week7_matrix.py::test_tc09_duplicate_course PASSED            [ 27%]
+tests/test_week7_matrix.py::test_tc10_passing_grade_boundary PASSED      [ 30%]
+tests/test_week7_matrix.py::test_tc11_all_reasons_returned PASSED        [ 33%]
+tests/test_week7_matrix.py::test_tc12_invalid_section_data_rejected PASSED [ 36%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-13] PASSED [ 39%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-14] PASSED [ 42%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-15] PASSED [ 45%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-16] PASSED [ 48%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-17] PASSED [ 51%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-18] PASSED [ 54%]
+tests/test_week7_matrix.py::test_tc19_rejected_write_leaves_whole_database_unchanged PASSED [ 57%]
+tests/test_week7_matrix.py::test_tc20_drop_and_re_add PASSED             [ 60%]
+tests/test_week7_matrix.py::test_tc21_duplicate_through_service PASSED   [ 63%]
+tests/test_week7_matrix.py::test_tc22_invalid_timestamp_rejected PASSED  [ 66%]
+tests/test_week7_matrix.py::test_tc23_invalid_section_not_saved PASSED   [ 69%]
+tests/test_week7_matrix.py::test_tc24_cr01_regression_waitlist_promotion PASSED [ 72%]
+tests/test_week7_matrix.py::test_tc25_cr01_flag_off_is_week5_behaviour PASSED [ 75%]
+tests/test_week7_matrix.py::test_tc26_last_seat_then_full_in_database PASSED [ 78%]
+tests/test_week7_matrix.py::test_tc27_decision_time_under_one_second PASSED [ 81%]
+tests/test_week7_matrix.py::test_tc28_as1_student_registers_and_sees_schedule PASSED [ 84%]
+tests/test_week7_matrix.py::test_tc29_as2_missing_prerequisite_is_explained PASSED [ 87%]
+tests/test_week7_matrix.py::test_tc30_as3_clash_rejected_adjacent_accepted PASSED [ 90%]
+tests/test_week7_matrix.py::test_tc31_as4_waitlist_scenario PASSED       [ 93%]
+tests/test_week7_matrix.py::test_tc32_as5_reviewer_runs_cli_before_init PASSED [ 96%]
+tests/test_week7_matrix.py::test_tc33_as6_unknown_student_history PASSED [100%]
+
+- generated xml file: docs/evidence/week7/final_junit.xml -
+============================== 33 passed in 1.02s ==============================

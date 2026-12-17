@@ -1,0 +1,17 @@
+digraph ERD {
+  graph [rankdir=LR, fontname="Carlito", nodesep=0.4, ranksep=0.7, bgcolor="white"];
+  node [shape=plaintext, fontname="Carlito", fontsize=13];
+  edge [fontname="Carlito", fontsize=11, color="#555555", arrowhead=crow, arrowtail=tee, dir=both];
+  STUDENT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1f3864"><tr><td bgcolor="#1f3864"><font color="white"><b>STUDENT</b></font></td></tr><tr><td align="left">student_id (PK)</td></tr><tr><td align="left">name, level</td></tr></table>>];
+  SECTION [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1f3864"><tr><td bgcolor="#1f3864"><font color="white"><b>SECTION</b></font></td></tr><tr><td align="left">section_id (PK)</td></tr><tr><td align="left">course_code (FK), term_id</td></tr><tr><td align="left">capacity</td></tr></table>>];
+  ENROLLMENT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1f3864"><tr><td bgcolor="#1f3864"><font color="white"><b>ENROLLMENT</b></font></td></tr><tr><td align="left">enrollment_id (PK)</td></tr><tr><td align="left">student_id, section_id (FK)</td></tr><tr><td align="left">status: ENROLLED / DROPPED</td></tr></table>>];
+  WAIT [label=<<table border="2" cellborder="0" cellspacing="0" cellpadding="4" color="#e36c09"><tr><td bgcolor="#e36c09"><font color="white"><b>WAITLIST_ENTRY  (NEW in v2)</b></font></td></tr><tr><td align="left">entry_id (PK)</td></tr><tr><td align="left">student_id, section_id (FK)</td></tr><tr><td align="left">joined_at  (FIFO order)</td></tr><tr><td align="left">status: WAITING / PROMOTED /</td></tr><tr><td align="left">        LEFT / SKIPPED</td></tr><tr><td align="left">closed_at, note</td></tr></table>>];
+  POLICY [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1f3864"><tr><td bgcolor="#1f3864"><font color="white"><b>POLICY</b></font></td></tr><tr><td align="left">max_credits, passing_grade, ...</td></tr><tr><td align="left" bgcolor="#fde9d9"><font color="#c0504d">+ waitlist_enabled (NEW)</font></td></tr><tr><td align="left" bgcolor="#fde9d9"><font color="#c0504d">+ waitlist_max (NEW)</font></td></tr></table>>];
+  COURSE [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1f3864"><tr><td bgcolor="#1f3864"><font color="white"><b>COURSE</b></font></td></tr><tr><td align="left">course_code (PK)</td></tr><tr><td align="left">title, credit_hours, source</td></tr></table>>];
+  STUDENT -> ENROLLMENT [label="1 .. *"];
+  SECTION -> ENROLLMENT [label="1 .. *"];
+  STUDENT -> WAIT [label="1 .. *", color="#e36c09"];
+  SECTION -> WAIT [label="1 .. *", color="#e36c09"];
+  COURSE -> SECTION [label="1 .. *"];
+  POLICY -> SECTION [style=invis];
+}

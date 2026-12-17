@@ -1,0 +1,22 @@
+digraph A {
+  rankdir=TB; nodesep=0.5; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#eef3fa", color="#1f3864", penwidth=1.4];
+  edge [color="#555555", fontname="Helvetica", fontsize=10];
+  subgraph cluster_p { label="Presentation layer"; fontname="Helvetica-Bold"; color="#1f3864"; style=rounded;
+    cli [label="cli.py\ncommand-line interface"]; demo [label="tools/demo_scenario.py\nend-to-end demo"]; }
+  subgraph cluster_a { label="Application layer"; fontname="Helvetica-Bold"; color="#1f3864"; style=rounded;
+    svc [label="service.py\nregister · drop · waitlist · admin\n(one transaction per request)"]; }
+  subgraph cluster_d { label="Domain layer (pure, no database)"; fontname="Helvetica-Bold"; color="#e36c09"; style=rounded;
+    rules [label="rules.py – Rules Engine\nvalidate_registration() · validate_section()\nvalidate_waitlist_join() · validate_capacity_change()", fillcolor="#fff4e5", color="#e36c09"]; }
+  subgraph cluster_s { label="Persistence layer"; fontname="Helvetica-Bold"; color="#1f3864"; style=rounded;
+    db [label="db.py\nSQLite schema v2 · repositories · migrate()"]; seed [label="seed.py\nloads seed + settings"]; }
+  sqlite [label="regsys.db (SQLite)", shape=cylinder, fillcolor="#ffffff"];
+  data [label="data/courses.csv · students.json\ndata/settings.json (or REGSYS_SETTINGS)", shape=folder, fillcolor="#ffffff"];
+  tests [label="tests/ (96 tests)\nunit → rules · integration → service + db\nacceptance → cli", shape=note, fillcolor="#eaf4e4", color="#4f6228"];
+  cli -> svc; demo -> cli [label=" runs"];
+  svc -> rules [label=" asks for a decision"];
+  svc -> db [label=" read / write\n only if ACCEPTED"];
+  seed -> db; seed -> data [label=" reads"];
+  db -> sqlite;
+  tests -> rules [style=dashed]; tests -> svc [style=dashed]; tests -> cli [style=dashed];
+}

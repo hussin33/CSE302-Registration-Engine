@@ -1,0 +1,10 @@
+[
+  {"student_id": "S-001", "name": "Omar Adel (fictional)", "level": 2, "completed": [{"course_code": "COMP 101", "term_id": "F25", "grade": "A"}]},
+  {"student_id": "S-002", "name": "Mona Samir (fictional)", "level": 3, "completed": [{"course_code": "COMP 101", "term_id": "F25", "grade": "B"}, {"course_code": "CSE 308", "term_id": "F26", "grade": "C"}]},
+  {"student_id": "S-003", "name": "Youssef Nabil (fictional)", "level": 3, "completed": [{"course_code": "COMP 101", "term_id": "F25", "grade": "C"}, {"course_code": "CSE 308", "term_id": "F26", "grade": "F"}]},
+  {"student_id": "S-004", "name": "Salma Hany (fictional)", "level": 1, "completed": []},
+  {"student_id": "S-005", "name": "Hana Mostafa (fictional)", "level": 3, "completed": [{"course_code": "COMP 101", "term_id": "F25", "grade": "B"}, {"course_code": "CSE 308", "term_id": "F26", "grade": "B"}]},
+  {"student_id": "S-006", "name": "Karim Fathy (fictional)", "level": 2, "completed": [{"course_code": "COMP 101", "term_id": "F25", "grade": "W"}]},
+  {"student_id": "S-021", "name": "Nour Ashraf (fictional)", "level": 4, "completed": [{"course_code": "COMP 101", "term_id": "F24", "grade": "A"}, {"course_code": "CSE 308", "term_id": "F25", "grade": "B"}, {"course_code": "CSE 401", "term_id": "S26", "grade": "B"}, {"course_code": "CSE 405", "term_id": "F26", "grade": "C"}]},
+  {"student_id": "S-022", "name": "Ali Hassan (fictional)", "level": 5, "completed": [{"course_code": "COMP 101", "term_id": "F23", "grade": "B"}, {"course_code": "CSE 308", "term_id": "F24", "grade": "A"}, {"course_code": "CSE 401", "term_id": "S25", "grade": "B"}, {"course_code": "CSE 405", "term_id": "F25", "grade": "B"}, {"course_code": "CSE 503", "term_id": "F26", "grade": "D"}]}
+]

@@ -1,0 +1,26 @@
+$ git log --oneline
+0667ee1 Week 8: final report, SRS v3.0, backlog/sprint log, test report v1.1, reflection, slides, README
+513d941 Week 8: config example (REGSYS_SETTINGS), end-to-end demo script + test, defect IDs made unique (D-05..D-11)
+ae933ce README: list Week 6 files kept in docs/
+7af12b7 Week 7: git history evidence
+9b71b7c Week 7: report, defect log, traceability table, README update
+12f57c8 Fix D-08, D-09: CLI says 'run init first' instead of a traceback; history checks the student ID
+4a08442 Fix D-07: --at must be a real date-time (YYYY-MM-DDTHH:MM); invalid value is rejected before any write
+becfdbd Fix D-05, D-06: validate_section() rejects bad meeting times and capacity; add_section rolls back on error
+8f27a95 Week 7: test matrix (33 cases, TC-01..TC-33) and runner; run 1 = 28 PASS / 5 FAIL
+1556179 Fix D-04: new seed students renamed to S-021/S-022 (IDs S-007..S-019 are used by test helpers)
+7a36470 Week 7: fictional histories for mandated chains (S-007, S-008) and sections CSE503-1, CSE590-1
+7726cb9 Week 6 report: layout fix
+2499677 Week 6: report, CR-01 form, diagrams and README
+3cf34e8 Week 6: before/after demo evidence and test runs
+cb5d791 CR-01: clearer CLI message when a drop promotes a waiting student
+d0cb0c1 CR-01: 22 new waitlist tests (positive, negative, atomicity, migration)
+e2fa7a0 CR-01: join/leave/view waitlist, FIFO promotion inside drop and set-capacity transactions
+7577746 CR-01: schema v2 (waitlist_entry table, migrate()) and pure waitlist rules; feature flag waitlist_enabled (SIM-09)
+613ac80 Week 5 baseline: Sprint 2 rules engine (6 checks, atomic register/drop, 38 tests)
+
+$ git tag
+week5-baseline
+week6-final
+week7-final
+v1.0-final

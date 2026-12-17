@@ -1,0 +1,67 @@
+# AFTER CR-01 - capacity change, leaving the queue, window
+
+$ python -m regsys.cli init
+Database built: 7 courses, 6 fictional students, 6 sections
+Load errors: 0
+
+$ python -m regsys.cli register S-002 CSE302-2
+register S-002 -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 0 -> 1
+Enrollments in database: 0 -> 1 (changed)
+
+$ python -m regsys.cli register S-005 CSE302-2
+register S-005 -> CSE302-2
+Result : REJECTED
+  SECTION_FULL: 1/1 seats taken
+Seats in CSE302-2: 1 -> 1
+Enrollments in database: 1 -> 1 (NOT changed)
+Tip: you can join the waitlist:  waitlist-join S-005 CSE302-2
+
+$ python -m regsys.cli waitlist-join S-005 CSE302-2
+waitlist-join S-005 -> CSE302-2
+Result : ACCEPTED
+Position in queue: 1
+Waitlist size for CSE302-2: 0 -> 1
+
+$ python -m regsys.cli waitlist-leave S-005 CSE302-2
+waitlist-leave S-005 -> CSE302-2
+Result : ACCEPTED
+Waitlist size for CSE302-2: 1 -> 0
+
+$ python -m regsys.cli waitlist-leave S-005 CSE302-2
+waitlist-leave S-005 -> CSE302-2
+Result : REJECTED
+  NOT_WAITLISTED: CSE302-2
+Waitlist size for CSE302-2: 0 -> 0
+
+$ python -m regsys.cli waitlist-join S-005 CSE302-2
+waitlist-join S-005 -> CSE302-2
+Result : ACCEPTED
+Position in queue: 1
+Waitlist size for CSE302-2: 0 -> 1
+
+$ python -m regsys.cli set-capacity CSE302-2 0
+set-capacity admin -> CSE302-2
+Result : REJECTED
+  CAPACITY_BELOW_ENROLLED: 0 < 1 enrolled
+Seats in CSE302-2: 1 -> 1
+Enrollments in database: 1 -> 1 (NOT changed)
+
+$ python -m regsys.cli set-capacity CSE302-2 2
+set-capacity admin -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 1 -> 2
+Enrollments in database: 1 -> 2 (changed: set-capacity + 1 promoted from waitlist)
+Waitlist: S-005 PROMOTED
+
+$ python -m regsys.cli waitlist CSE302-2
+Waitlist for CSE302-2: 0 waiting
+
+$ python -m regsys.cli waitlist-join S-006 CSE302-2 --at 2027-02-14T17:01
+waitlist-join S-006 -> CSE302-2
+Result : REJECTED
+  OUT_OF_PERIOD: window is 2027-02-01T09:00 to 2027-02-14T17:00
+  MISSING_PREREQUISITE: CSE 308
+Waitlist size for CSE302-2: 0 -> 0
+

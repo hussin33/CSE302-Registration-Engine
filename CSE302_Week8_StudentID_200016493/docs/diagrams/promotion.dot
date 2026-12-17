@@ -1,0 +1,23 @@
+digraph F {
+  graph [rankdir=TB, fontname="Carlito", bgcolor="white", nodesep=0.35, ranksep=0.35];
+  node [fontname="Carlito", fontsize=13, shape=box, style="rounded,filled", fillcolor="#dbe5f1", color="#1f3864"];
+  edge [fontname="Carlito", fontsize=12, color="#444444"];
+  a [label="drop  OR  set-capacity (admin)\nBEGIN IMMEDIATE  (lock)"];
+  b [label="save the drop / new capacity"];
+  c [shape=diamond, label="waitlist on AND\ninside window?", fillcolor="#fff2cc", color="#bf9000"];
+  d [shape=diamond, label="free seat AND\nsomeone WAITING?", fillcolor="#fff2cc", color="#bf9000"];
+  e [label="take the FIRST in queue\n(oldest joined_at)"];
+  f [shape=diamond, label="validate_registration()\nall 6 Week 5 rules", fillcolor="#fff2cc", color="#bf9000"];
+  g [label="enroll student\nentry = PROMOTED", fillcolor="#d7e4bd", color="#4f6228"];
+  h [label="entry = SKIPPED\n(save reasons)", fillcolor="#fde9d9", color="#c0504d"];
+  z [label="COMMIT  (all or nothing)", fillcolor="#1f3864", fontcolor="white"];
+  a -> b -> c;
+  c -> d [label=" yes"];
+  c -> z [label=" no"];
+  d -> e [label=" yes"];
+  d -> z [label=" no"];
+  e -> f;
+  f -> g [label=" ACCEPTED"];
+  f -> h [label=" REJECTED"];
+  g -> d; h -> d;
+}

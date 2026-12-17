@@ -1,0 +1,64 @@
+# AFTER CR-01 - main waitlist scenario (CSE302-2 has 1 seat)
+
+$ python -m regsys.cli init
+Database built: 7 courses, 6 fictional students, 6 sections
+Load errors: 0
+
+$ python -m regsys.cli register S-002 CSE302-2
+register S-002 -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 0 -> 1
+Enrollments in database: 0 -> 1 (changed)
+
+$ python -m regsys.cli register S-005 CSE302-2
+register S-005 -> CSE302-2
+Result : REJECTED
+  SECTION_FULL: 1/1 seats taken
+Seats in CSE302-2: 1 -> 1
+Enrollments in database: 1 -> 1 (NOT changed)
+Tip: you can join the waitlist:  waitlist-join S-005 CSE302-2
+
+$ python -m regsys.cli waitlist-join S-005 CSE302-2
+waitlist-join S-005 -> CSE302-2
+Result : ACCEPTED
+Position in queue: 1
+Waitlist size for CSE302-2: 0 -> 1
+
+$ python -m regsys.cli waitlist-join S-005 CSE302-2
+waitlist-join S-005 -> CSE302-2
+Result : REJECTED
+  ALREADY_WAITLISTED: CSE302-2
+Waitlist size for CSE302-2: 1 -> 1
+
+$ python -m regsys.cli waitlist-join S-001 CSE302-2
+waitlist-join S-001 -> CSE302-2
+Result : REJECTED
+  MISSING_PREREQUISITE: CSE 308
+Waitlist size for CSE302-2: 1 -> 1
+
+$ python -m regsys.cli waitlist CSE302-2
+Waitlist for CSE302-2: 1 waiting
+  1. S-005  (joined 2027-02-03T10:00)
+
+$ python -m regsys.cli drop S-002 CSE302-2
+drop S-002 -> CSE302-2
+Result : ACCEPTED
+Seats in CSE302-2: 1 -> 1
+Enrollments in database: 1 -> 1 (changed: drop + 1 promoted from waitlist)
+Waitlist: S-005 PROMOTED
+
+$ python -m regsys.cli enrollment S-005
+CSE302-2   CSE 302   3 cr
+Total credits: 3
+
+$ python -m regsys.cli waitlist CSE302-2
+Waitlist for CSE302-2: 0 waiting
+
+$ python -m regsys.cli sections
+COMP101-1  COMP 101  seats 0/30  Sun 09:00-10:30
+CSE302-1   CSE 302   seats 0/30  Tue 09:00-10:30
+CSE302-2   CSE 302   seats 1/1  Wed 13:00-14:30
+CSE308-1   CSE 308   seats 0/30  Mon 11:00-12:30
+CSE401-1   CSE 401   seats 0/30  Tue 10:00-11:30
+CSE401-2   CSE 401   seats 0/30  Tue 10:30-12:00
+

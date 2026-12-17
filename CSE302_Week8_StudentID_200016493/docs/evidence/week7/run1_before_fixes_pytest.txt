@@ -1,0 +1,134 @@
+$ python -m pytest tests/test_week7_matrix.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/w7/CSE302_Week7_StudentID
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 33 items
+
+tests/test_week7_matrix.py::test_tc01_credit_exactly_at_limit PASSED     [  3%]
+tests/test_week7_matrix.py::test_tc02_credit_over_limit PASSED           [  6%]
+tests/test_week7_matrix.py::test_tc03_last_seat PASSED                   [  9%]
+tests/test_week7_matrix.py::test_tc04_section_full PASSED                [ 12%]
+tests/test_week7_matrix.py::test_tc05_partial_overlap PASSED             [ 15%]
+tests/test_week7_matrix.py::test_tc06_adjacent_meetings PASSED           [ 18%]
+tests/test_week7_matrix.py::test_tc07_window_close_boundary PASSED       [ 21%]
+tests/test_week7_matrix.py::test_tc08_window_not_open_yet PASSED         [ 24%]
+tests/test_week7_matrix.py::test_tc09_duplicate_course PASSED            [ 27%]
+tests/test_week7_matrix.py::test_tc10_passing_grade_boundary PASSED      [ 30%]
+tests/test_week7_matrix.py::test_tc11_all_reasons_returned PASSED        [ 33%]
+tests/test_week7_matrix.py::test_tc12_invalid_section_data_rejected FAILED [ 36%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-13] PASSED [ 39%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-14] PASSED [ 42%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-15] PASSED [ 45%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-16] PASSED [ 48%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-17] PASSED [ 51%]
+tests/test_week7_matrix.py::test_tc13_18_mandated_prerequisite_chains[TC-18] PASSED [ 54%]
+tests/test_week7_matrix.py::test_tc19_rejected_write_leaves_whole_database_unchanged PASSED [ 57%]
+tests/test_week7_matrix.py::test_tc20_drop_and_re_add PASSED             [ 60%]
+tests/test_week7_matrix.py::test_tc21_duplicate_through_service PASSED   [ 63%]
+tests/test_week7_matrix.py::test_tc22_invalid_timestamp_rejected FAILED  [ 66%]
+tests/test_week7_matrix.py::test_tc23_invalid_section_not_saved FAILED   [ 69%]
+tests/test_week7_matrix.py::test_tc24_cr01_regression_waitlist_promotion PASSED [ 72%]
+tests/test_week7_matrix.py::test_tc25_cr01_flag_off_is_week5_behaviour PASSED [ 75%]
+tests/test_week7_matrix.py::test_tc26_last_seat_then_full_in_database PASSED [ 78%]
+tests/test_week7_matrix.py::test_tc27_decision_time_under_one_second PASSED [ 81%]
+tests/test_week7_matrix.py::test_tc28_as1_student_registers_and_sees_schedule PASSED [ 84%]
+tests/test_week7_matrix.py::test_tc29_as2_missing_prerequisite_is_explained PASSED [ 87%]
+tests/test_week7_matrix.py::test_tc30_as3_clash_rejected_adjacent_accepted PASSED [ 90%]
+tests/test_week7_matrix.py::test_tc31_as4_waitlist_scenario PASSED       [ 93%]
+tests/test_week7_matrix.py::test_tc32_as5_reviewer_runs_cli_before_init FAILED [ 96%]
+tests/test_week7_matrix.py::test_tc33_as6_unknown_student_history FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_tc12_invalid_section_data_rejected ____________________
+
+record = <function record.<locals>._rec at 0x7f108f2d0fe0>
+
+    def test_tc12_invalid_section_data_rejected(record):
+        bad = [{"day": "Sun", "start": "10:00", "end": "09:00"},      # ends before it starts
+               {"day": "Funday", "start": "09:00", "end": "10:00"},   # no such day
+               {"day": "Mon", "start": "25:00", "end": "26:00"}]      # no such hour
+        if not hasattr(rules, "validate_section"):
+            record("TC-12", "no section validation exists: the bad data is accepted as it is")
+>       d = rules.validate_section(-5, bad)
+            ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'regsys.rules' has no attribute 'validate_section'
+
+tests/test_week7_matrix.py:128: AttributeError
+_____________________ test_tc22_invalid_timestamp_rejected _____________________
+
+con = <sqlite3.Connection object at 0x7f108f4af010>
+record = <function record.<locals>._rec at 0x7f108f2d1d00>
+
+    def test_tc22_invalid_timestamp_rejected(con, record):
+        before = snapshot(con)
+        try:
+            r = service.register(con, "S-002", "CSE302-1", at="2027-02-05T25:99")
+            record("TC-22", f"no error: {show(r.decision)}; identical DB: {snapshot(con) == before}")
+>           pytest.fail("invalid timestamp was used as a real time")
+E           Failed: invalid timestamp was used as a real time
+
+tests/test_week7_matrix.py:194: Failed
+_____________________ test_tc23_invalid_section_not_saved ______________________
+
+con = <sqlite3.Connection object at 0x7f108f4af6a0>
+record = <function record.<locals>._rec at 0x7f108f2d2160>
+
+    def test_tc23_invalid_section_not_saved(con, record):
+        before = snapshot(con)
+        msgs = []
+        for cap, slot in ((30, {"day": "Sun", "start": "10:00", "end": "09:00"}), (-5, {"day": "Sun", "start": "09:00", "end": "10:00"})):
+            try:
+                service.add_section(con, "BAD-%d" % len(msgs), "CSE 302", cap, [slot])
+                msgs.append(f"capacity {cap}, {slot['start']}-{slot['end']}: SAVED")
+            except ValueError as e:
+                msgs.append(f"ValueError: {e}")
+            except Exception as e:                                   # anything else is a crash
+                msgs.append(f"crash {type(e).__name__}: {e}")
+        record("TC-23", "; ".join(msgs) + f"; identical DB: {snapshot(con) == before}; open transaction: {con.in_transaction}")
+>       assert all(m.startswith("ValueError") for m in msgs)
+E       assert False
+E        +  where False = all(<generator object test_tc23_invalid_section_not_saved.<locals>.<genexpr> at 0x7f108f17bed0>)
+
+tests/test_week7_matrix.py:212: AssertionError
+_________________ test_tc32_as5_reviewer_runs_cli_before_init __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-18/test_tc32_as5_reviewer_runs_cl0')
+record = <function record.<locals>._rec at 0x7f108f2d3e20>
+
+    def test_tc32_as5_reviewer_runs_cli_before_init(tmp_path, record):
+        code, out = cli(tmp_path / "never_initialised.db", "courses")
+        record("TC-32", f"exit code {code}; '{out.strip().splitlines()[-1]}'; traceback: {'Traceback' in out}")
+>       assert code == 1 and "Traceback" not in out and "regsys.cli init" in out
+E       assert (1 == 1 and 'Traceback' not in 'Traceback (...le: policy\n'
+E         
+E         'Traceback' is contained here:
+E           Traceback (most recent call last):
+E         ? +++++++++
+E             File "<frozen runpy>", line 203, in _run_module_as_main
+E             File "<frozen runpy>", line 88, in _run_code
+E             File "/home/claude/w7/CSE302_Week7_StudentID/regsys/cli.py", line 136, in <module>...
+E         
+E         ...Full output truncated (9 lines hidden), use '-vv' to show)
+
+tests/test_week7_matrix.py:305: AssertionError
+____________________ test_tc33_as6_unknown_student_history _____________________
+
+clidb = PosixPath('/tmp/pytest-of-root/pytest-18/test_tc33_as6_unknown_student_0/accept.db')
+record = <function record.<locals>._rec at 0x7f108f214360>
+
+    def test_tc33_as6_unknown_student_history(clidb, record):
+        code, out = cli(clidb, "history", "S-999")
+        record("TC-33", f"exit code {code}; '{out.strip()}'")
+>       assert code == 1 and "unknown student S-999" in out
+E       assert (0 == 1)
+
+tests/test_week7_matrix.py:311: AssertionError
+- generated xml file: /home/claude/w7/CSE302_Week7_StudentID/docs/evidence/week7/run1_before_fixes_junit.xml -
+=========================== short test summary info ============================
+FAILED tests/test_week7_matrix.py::test_tc12_invalid_section_data_rejected - ...
+FAILED tests/test_week7_matrix.py::test_tc22_invalid_timestamp_rejected - Fai...
+FAILED tests/test_week7_matrix.py::test_tc23_invalid_section_not_saved - asse...
+FAILED tests/test_week7_matrix.py::test_tc32_as5_reviewer_runs_cli_before_init
+FAILED tests/test_week7_matrix.py::test_tc33_as6_unknown_student_history - as...
+========================= 5 failed, 28 passed in 1.27s =========================

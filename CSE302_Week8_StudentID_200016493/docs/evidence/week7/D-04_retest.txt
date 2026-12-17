@@ -1,0 +1,2 @@
+$ python -m pytest -q   (after renaming the new seed students to S-021 and S-022)
+60 passed in 0.63s

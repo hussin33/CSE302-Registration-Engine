@@ -1,0 +1,41 @@
+{
+  "_note": "Educational simulation settings. These are my assumptions, NOT official MUST rules.",
+  "term": {
+    "term_id": "S27",
+    "name": "Spring 2027 (simulated)",
+    "reg_open":  "2027-02-01T09:00",
+    "reg_close": "2027-02-14T17:00"
+  },
+  "max_credits": 18,
+  "passing_grade": "D",
+  "allow_repeat_failed": true,
+  "allow_repeat_passed": false,
+  "default_credit_hours": 3,
+  "simulated_now": "2027-02-03T10:00",
+  "waitlist_enabled": true,
+  "waitlist_max": 5,
+  "sections": [
+    {"section_id": "COMP101-1", "course_code": "COMP 101", "capacity": 30, "slots": [{"day": "Sun", "start": "09:00", "end": "10:30"}]},
+    {"section_id": "CSE308-1", "course_code": "CSE 308", "capacity": 30, "slots": [{"day": "Mon", "start": "11:00", "end": "12:30"}]},
+    {"section_id": "CSE302-1", "course_code": "CSE 302", "capacity": 30, "slots": [{"day": "Tue", "start": "09:00", "end": "10:30"}]},
+    {"section_id": "CSE302-2", "course_code": "CSE 302", "capacity": 1, "slots": [{"day": "Wed", "start": "13:00", "end": "14:30"}]},
+    {"section_id": "CSE401-1", "course_code": "CSE 401", "capacity": 30, "slots": [{"day": "Tue", "start": "10:00", "end": "11:30"}]},
+    {"section_id": "CSE401-2", "course_code": "CSE 401", "capacity": 30, "slots": [{"day": "Tue", "start": "10:30", "end": "12:00"}]},
+    {"section_id": "CSE503-1", "course_code": "CSE 503", "capacity": 30, "slots": [{"day": "Thu", "start": "09:00", "end": "10:30"}]},
+    {"section_id": "CSE590-1", "course_code": "CSE 590", "capacity": 30, "slots": [{"day": "Thu", "start": "11:00", "end": "12:30"}]},
+    {"section_id": "CSE405-1", "course_code": "CSE 405", "capacity": 30, "slots": [{"day": "Fri", "start": "09:00", "end": "10:30"}]},
+    {"section_id": "MATH101-1", "course_code": "MATH 101", "capacity": 30, "slots": [{"day": "Fri", "start": "11:00", "end": "12:30"}]},
+    {"section_id": "ECE203-1", "course_code": "ECE 203", "capacity": 30, "slots": [{"day": "Fri", "start": "13:00", "end": "14:30"}]},
+    {"section_id": "CSE307-1", "course_code": "CSE 307", "capacity": 30, "slots": [{"day": "Sat", "start": "09:00", "end": "10:30"}]},
+    {"section_id": "CSE491-1", "course_code": "CSE 491", "capacity": 30, "slots": [{"day": "Sat", "start": "11:00", "end": "12:30"}]},
+    {"section_id": "CSE506-1", "course_code": "CSE 506", "capacity": 30, "slots": [{"day": "Sat", "start": "13:00", "end": "14:30"}]},
+    {"section_id": "CSE301-1", "course_code": "CSE 301", "capacity": 30, "slots": [{"day": "Sun", "start": "11:00", "end": "12:30"}]},
+    {"section_id": "CSE303-1", "course_code": "CSE 303", "capacity": 30, "slots": [{"day": "Sun", "start": "13:00", "end": "14:30"}]},
+    {"section_id": "CSE404-1", "course_code": "CSE 404", "capacity": 30, "slots": [{"day": "Mon", "start": "09:00", "end": "10:30"}]},
+    {"section_id": "CSE599A-1", "course_code": "CSE 599A", "capacity": 30, "slots": [{"day": "Mon", "start": "13:00", "end": "14:30"}]},
+    {"section_id": "CSE402-1", "course_code": "CSE 402", "capacity": 30, "slots": [{"day": "Wed", "start": "09:00", "end": "10:30"}]},
+    {"section_id": "CSE586-1", "course_code": "CSE 586", "capacity": 30, "slots": [{"day": "Wed", "start": "11:00", "end": "12:30"}]},
+    {"section_id": "CSE595-1", "course_code": "CSE 595", "capacity": 30, "slots": [{"day": "Thu", "start": "13:00", "end": "14:30"}]},
+    {"section_id": "CSE599B-1", "course_code": "CSE 599B", "capacity": 30, "slots": [{"day": "Thu", "start": "15:00", "end": "16:30"}]}
+  ]
+}
